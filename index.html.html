@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>燃料電池系統 知識王｜64題期末考大對決</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       全域設定與手機 Safari / Chrome 最佳化
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b0724;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* 知識王經典深藍紫放射狀動態光束背景 */
+    .quiz-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 35%, #2b1d7a 0%, #150d47 55%, #090520 100%);
+      overflow: hidden;
+    }
+
+    .sunburst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220vmax;
+      height: 220vmax;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(99, 102, 241, 0.12) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+      animation: rotateRays 40s linear infinite;
+      pointer-events: none;
+    }
+
+    .sunburst.fever {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(245, 158, 11, 0.22) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+      animation: rotateRays 14s linear infinite;
+    }
+
+    @keyframes rotateRays {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* 手機直向優先容器，桌機自動置中呈現質感機框 */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 20px;
+    }
+
+    /* 立體按壓按鈕 (知識王招牌白色選項) */
+    .opt-btn {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #1e1b4b;
+      border: 2px solid #e2e8f0;
+      border-bottom: 6px solid #cbd5e1;
+      border-radius: 18px;
+      transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), border-bottom-width 0.08s, background 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(4px) scale(0.98);
+      border-bottom-width: 2px;
+    }
+
+    .opt-btn.correct {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+      color: #ffffff !important;
+      border-color: #86efac !important;
+      border-bottom-color: #15803d !important;
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.85) !important;
+      transform: scale(1.02);
+    }
+
+    .opt-btn.wrong {
+      background: linear-gradient(180deg, #f87171 0%, #dc2626 100%) !important;
+      color: #ffffff !important;
+      border-color: #fca5a5 !important;
+      border-bottom-color: #991b1b !important;
+      box-shadow: 0 0 24px rgba(248, 113, 113, 0.85) !important;
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+
+    /* 金色立體按鈕 */
+    .gold-btn {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #451a03;
+      border: 2px solid #fef08a;
+      border-bottom: 5px solid #b45309;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease;
+    }
+    .gold-btn:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+      border-bottom-width: 2px;
+    }
+
+    /* 競技場卡片 */
+    .arena-card {
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.92), rgba(30, 27, 75, 0.95));
+      border: 2px solid rgba(129, 140, 248, 0.35);
+      border-bottom: 5px solid rgba(15, 23, 42, 0.85);
+      border-radius: 18px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .arena-card:active:not(:disabled) {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    /* 畫面震動與紅框閃爍 */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-8px, -4px) rotate(-0.8deg); }
+      30% { transform: translate(8px, 4px) rotate(0.8deg); }
+      45% { transform: translate(-7px, 3px) rotate(-0.5deg); }
+      60% { transform: translate(6px, -3px) rotate(0.5deg); }
+      75% { transform: translate(-3px, 2px); }
+    }
+    .shake-hard {
+      animation: screenShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes microPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+    .pop-hit {
+      animation: microPop 0.22s ease-out;
+    }
+
+    .red-flash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      border: 10px solid rgba(239, 68, 68, 0.9);
+      box-shadow: inset 0 0 60px rgba(239, 68, 68, 0.65);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .red-flash-overlay.active {
+      opacity: 1;
+    }
+
+    /* 連擊與飄浮分數特效 */
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
+      20% { opacity: 1; transform: translate(-50%, -12px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -75px) scale(1); }
+    }
+    .floating-pop {
+      position: fixed;
+      z-index: 70;
+      pointer-events: none;
+      font-weight: 900;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+      animation: floatUpFade 0.85s ease-out forwards;
+    }
+
+    /* 金幣雨粒子 */
+    @keyframes coinFall {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+    .coin-particle {
+      position: fixed;
+      top: -30px;
+      z-index: 65;
+      pointer-events: none;
+      font-size: 24px;
+      animation: coinFall linear forwards;
+    }
+
+    /* VS 進場動畫 */
+    @keyframes vsPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+    .vs-badge {
+      animation: vsPulse 0.6s ease-in-out infinite;
+    }
+
+    /* 倒數圓環 */
+    .timer-svg {
+      transform: rotate(-90deg);
+    }
+    .timer-ring-progress {
+      transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;
+    }
+
+    /* 最後一題雙倍橫幅 */
+    @keyframes bannerPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .double-banner {
+      animation: bannerPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+  <!-- 放射狀動態背景 -->
+  <div class="quiz-bg">
+    <div id="sunburst" class="sunburst"></div>
+  </div>
+
+  <!-- 答錯紅框閃爍層 -->
+  <div id="redFlash" class="red-flash-overlay"></div>
+
+  <!-- 輕量提示 Toast (取代 alert) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-full bg-slate-900/95 border border-amber-400/60 text-amber-200 text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+    訊息提示
+  </div>
+
+  <!-- 主應用程式殼層 -->
+  <div id="appShell" class="app-shell">
+    <!-- 頂部常駐列：音樂 / 音效震動開關 & 稱號金幣 -->
+    <header class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2 bg-indigo-950/80 border border-indigo-400/30 rounded-full px-3 py-1.5 shadow-lg">
+        <span class="text-lg">🪙</span>
+        <span id="headerCoins" class="font-black text-amber-300 tracking-wide text-base">$1,000</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btnToggleBgm" onclick="toggleBgm()" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-indigo-900/80 border border-indigo-400/40 text-indigo-100 active:scale-95 transition">
+          🎵 音樂開
+        </button>
+        <button id="btnToggleSfx" onclick="toggleSfx()" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-indigo-900/80 border border-indigo-400/40 text-indigo-100 active:scale-95 transition">
+          🔊 音效震動開
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== 1. 大廳畫面 ==================== -->
+    <main id="screenLobby" class="flex-1 flex flex-col gap-3.5">
+      <!-- 遊戲主標題卡 -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-700/90 via-purple-800/90 to-indigo-950/95 border-2 border-amber-400/50 p-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold mb-1">
+              ⚡ 64題完整期末考題庫
+            </div>
+            <h1 class="text-2xl font-black tracking-tight text-white drop-shadow">
+              燃料電池 <span class="text-amber-300">知識王</span>
+            </h1>
+            <p class="text-xs text-indigo-200 mt-0.5">選項全打亂 × 爽快連震 × 贏錢大對決</p>
+          </div>
+          <div class="text-right">
+            <div id="lobbyRankBadge" class="inline-block px-2.5 py-1 rounded-xl bg-amber-400 text-amber-950 text-xs font-black shadow">
+              🌱 新手研究生
+            </div>
+            <div class="text-[11px] text-indigo-200 mt-1">
+              勝場 <span id="statWins" class="font-bold text-white">0</span> ｜ 最高連勝 <span id="statBestStreak" class="font-bold text-amber-300">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 破產救濟金（金幣 < 100 才顯示） -->
+        <div id="reliefBox" class="hidden mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between">
+          <span class="text-xs text-rose-200 font-bold">💸 實驗經費見底了嗎？</span>
+          <button onclick="claimRelief()" class="gold-btn px-3 py-1.5 text-xs font-black">
+            領取破產救濟金 +$500
+          </button>
+        </div>
+      </div>
+
+      <!-- 出題範圍與限時設定 -->
+      <div class="rounded-2xl bg-indigo-950/75 border border-indigo-400/30 p-3 shadow-lg space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-indigo-200">📚 出題範圍（題庫與選項自動洗牌）</span>
+          <span id="poolCountLabel" class="text-[11px] text-amber-300 font-bold">共 64 題</span>
+        </div>
+        <div id="chapterFilters" class="grid grid-cols-5 gap-1.5">
+          <button onclick="setChapter(0)" data-ch="0" class="ch-btn py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-amber-950">全部</button>
+          <button onclick="setChapter(1)" data-ch="1" class="ch-btn py-1.5 rounded-xl text-xs font-bold bg-indigo-900/80 text-indigo-200">第1章</button>
+          <button onclick="setChapter(2)" data-ch="2" class="ch-btn py-1.5 rounded-xl text-xs font-bold bg-indigo-900/80 text-indigo-200">第2章</button>
+          <button onclick="setChapter(3)" data-ch="3" class="ch-btn py-1.5 rounded-xl text-xs font-bold bg-indigo-900/80 text-indigo-200">第3章</button>
+          <button onclick="setChapter(4)" data-ch="4" class="ch-btn py-1.5 rounded-xl text-xs font-bold bg-indigo-900/80 text-indigo-200">第4章</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1 border-t border-white/10">
+          <span class="text-xs font-bold text-indigo-200">⏱️ 每題作答時間</span>
+          <div class="flex gap-1.5">
+            <button onclick="setTimeLimit(15)" id="btnTime15" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-amber-950">快速 15秒</button>
+            <button onclick="setTimeLimit(25)" id="btnTime25" class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-900/80 text-indigo-200">計算友善 25秒</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模式一：知識王 1v1 贏錢對戰 -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm font-black text-amber-300 tracking-wide">🏆 模式一：知識王 1v1 贏錢對戰</h2>
+          <span class="text-[11px] text-indigo-300">贏家獨得雙倍獎金</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="startBattle(0)" class="arena-card p-3 text-left flex flex-col justify-between">
+            <div>
+              <div class="text-lg">🌱</div>
+              <div class="font-black text-sm text-white mt-0.5">新竹實驗室</div>
+              <div class="text-[11px] text-indigo-300">5題 ｜ 普通AI</div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-slate-300">入場 $100</span>
+              <span class="font-black text-amber-300">贏 $200</span>
+            </div>
+          </button>
+
+          <button onclick="startBattle(1)" class="arena-card p-3 text-left flex flex-col justify-between">
+            <div>
+              <div class="text-lg">⚡</div>
+              <div class="font-black text-sm text-white mt-0.5">燃料電堆場</div>
+              <div class="text-[11px] text-indigo-300">7題 ｜ 進階AI</div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-slate-300">入場 $500</span>
+              <span class="font-black text-amber-300">贏 $1,000</span>
+            </div>
+          </button>
+
+          <button onclick="startBattle(2)" class="arena-card p-3 text-left flex flex-col justify-between">
+            <div>
+              <div class="text-lg">🔥</div>
+              <div class="font-black text-sm text-white mt-0.5">白金觸媒殿</div>
+              <div class="text-[11px] text-indigo-300">10題 ｜ 困難AI</div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-slate-300">入場 $2,000</span>
+              <span class="font-black text-amber-300">贏 $4,000</span>
+            </div>
+          </button>
+
+          <button onclick="startBattle(3)" class="arena-card p-3 text-left flex flex-col justify-between border-amber-400/50">
+            <div>
+              <div class="text-lg">👑</div>
+              <div class="font-black text-sm text-amber-200 mt-0.5">能源之王桌</div>
+              <div class="text-[11px] text-amber-300/80">10題 ｜ 魔王AI</div>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-slate-300">入場 $5,000</span>
+              <span class="font-black text-amber-300">贏 $10,000</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式二：全題庫極速賺錢 / 錯題本 -->
+      <div class="space-y-2">
+        <h2 class="text-sm font-black text-emerald-300 px-1 tracking-wide">💰 模式二：極速刷題賺錢 & 錯題特訓</h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="startPractice(false)" class="rounded-2xl bg-gradient-to-br from-emerald-600/90 to-teal-800/90 border-2 border-emerald-400/40 border-b-4 border-b-emerald-950 p-3 text-left active:translate-y-0.5 transition">
+            <div class="font-black text-sm text-white">⚡ 極速刷題賺錢</div>
+            <div class="text-[11px] text-emerald-100 mt-0.5">每題 $50 × 連擊(最高x5)</div>
+          </button>
+
+          <button onclick="startPractice(true)" class="rounded-2xl bg-gradient-to-br from-rose-600/90 to-pink-800/90 border-2 border-rose-400/40 border-b-4 border-b-rose-950 p-3 text-left active:translate-y-0.5 transition">
+            <div class="font-black text-sm text-white">📕 我的錯題本 (<span id="wrongCountBadge">0</span>)</div>
+            <div class="text-[11px] text-rose-100 mt-0.5">專攻弱點，答對自動移除</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 底部工具列：分享給朋友 -->
+      <div class="mt-auto pt-2 flex gap-2">
+        <button onclick="shareGame()" class="flex-1 py-2.5 rounded-2xl bg-indigo-900/80 border border-indigo-400/40 text-indigo-100 text-xs font-bold active:scale-95 transition">
+          🔗 分享給朋友一起對決
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== 2. VS 配對過場畫面 ==================== -->
+    <section id="screenMatch" class="hidden flex-1 flex flex-col items-center justify-center text-center gap-6">
+      <div class="px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 text-sm font-black">
+        <span id="matchArenaName">新竹實驗室</span> ｜ 獎金池 <span id="matchPrize">$200</span>
+      </div>
+
+      <div class="w-full flex items-center justify-around px-2">
+        <!-- 我方 -->
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 to-indigo-600 border-4 border-white flex items-center justify-center text-4xl shadow-xl">
+            😎
+          </div>
+          <div class="font-black text-base text-white">你 (挑戰者)</div>
+          <div id="matchPlayerRank" class="text-xs text-indigo-200">新手研究生</div>
+        </div>
+
+        <div class="vs-badge text-4xl font-black italic text-amber-300 drop-shadow-[0_4px_12px_rgba(245,158,11,0.8)]">
+          VS
+        </div>
+
+        <!-- 對手 -->
+        <div class="flex flex-col items-center gap-2">
+          <div id="matchBotAvatar" class="w-20 h-20 rounded-full bg-gradient-to-br from-rose-400 to-purple-700 border-4 border-amber-300 flex items-center justify-center text-4xl shadow-xl">
+            🤖
+          </div>
+          <div id="matchBotName" class="font-black text-base text-amber-200">配對中...</div>
+          <div id="matchBotTag" class="text-xs text-rose-200">尋找對手</div>
+        </div>
+      </div>
+
+      <div class="text-xs text-indigo-200 animate-pulse font-bold">
+        ⚡ 正在洗牌題庫與打亂選項，準備開戰！
+      </div>
+    </section>
+
+    <!-- ==================== 3. 答題對戰畫面 ==================== -->
+    <section id="screenGame" class="hidden flex-1 flex flex-col">
+      <!-- 頂部雙方分數與倒數圓環 -->
+      <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-3">
+        <!-- 我方分數卡 -->
+        <div class="bg-indigo-950/85 border-2 border-sky-400/50 rounded-2xl p-2 shadow-lg">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">😎</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold text-sky-200 truncate">你</div>
+              <div id="playerScoreText" class="text-lg font-black text-white leading-tight">0</div>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="playerScoreBar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 中央倒數計時圓環 -->
+        <div class="flex flex-col items-center">
+          <div class="relative w-16 h-16 flex items-center justify-center">
+            <svg class="timer-svg w-16 h-16" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="27" fill="rgba(15,23,42,0.85)" stroke="rgba(255,255,255,0.15)" stroke-width="5"></circle>
+              <circle id="timerCircle" class="timer-ring-progress" cx="32" cy="32" r="27" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="0"></circle>
+            </svg>
+            <span id="timerText" class="absolute text-xl font-black text-white">15</span>
+          </div>
+          <div id="questionProgress" class="mt-0.5 px-2 py-0.5 rounded-full bg-indigo-900/90 border border-indigo-400/40 text-[11px] font-bold text-indigo-100">
+            第 1/5 題
+          </div>
+        </div>
+
+        <!-- 對手分數卡 (或單人連擊卡) -->
+        <div id="opponentCard" class="bg-indigo-950/85 border-2 border-rose-400/50 rounded-2xl p-2 shadow-lg">
+          <div class="flex items-center justify-end gap-1.5 text-right">
+            <div class="min-w-0 flex-1">
+              <div id="botNameHud" class="text-[11px] font-bold text-rose-200 truncate">對手</div>
+              <div id="botScoreText" class="text-lg font-black text-white leading-tight">0</div>
+            </div>
+            <span id="botAvatarHud" class="text-xl">🤖</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="botScoreBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300 ml-auto" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 狀態橫幅：最後一題雙倍 / 連擊火焰 / 刷題獎金 -->
+      <div class="h-8 flex items-center justify-center mb-2">
+        <div id="doubleBanner" class="hidden double-banner px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white text-xs font-black shadow-lg border border-yellow-200">
+          🔥 最後一題！分數加倍 x2！
+        </div>
+        <div id="comboBanner" class="hidden px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-black shadow-lg">
+          🔥 2 連擊！
+        </div>
+      </div>
+
+      <!-- 題目卡片 -->
+      <div class="rounded-3xl bg-indigo-950/85 border-2 border-indigo-400/40 p-4 mb-3.5 shadow-xl min-h-[120px] flex flex-col justify-center">
+        <div class="flex items-center justify-between mb-1.5">
+          <span id="qChapterTag" class="px-2 py-0.5 rounded-md bg-indigo-800/90 text-indigo-200 text-[11px] font-bold">第 1 章</span>
+          <span id="qIdTag" class="text-[11px] text-indigo-300 font-bold">題庫 #01</span>
+        </div>
+        <p id="questionText" class="text-base sm:text-lg font-bold leading-relaxed text-white">
+          題目載入中...
+        </p>
+      </div>
+
+      <!-- 四個隨機打亂的選項按鈕 -->
+      <div id="optionsContainer" class="flex-1 flex flex-col gap-2.5">
+        <!-- 由 JS 動態生成 A, B, C, D -->
+      </div>
+
+      <!-- 底部中途離開按鈕 -->
+      <div class="mt-3 flex justify-center">
+        <button onclick="abortGame()" class="px-4 py-1.5 rounded-full text-xs font-bold text-indigo-300/80 hover:text-white active:scale-95 transition">
+          ✕ 結束並返回大廳
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 結算與詳解回顧畫面 ==================== -->
+    <section id="screenResult" class="hidden flex-1 flex flex-col gap-3.5">
+      <!-- 勝負與獎金卡片 -->
+      <div id="resultCard" class="rounded-3xl bg-gradient-to-b from-indigo-800/95 to-indigo-950/95 border-2 border-amber-400/60 p-5 text-center shadow-2xl">
+        <div id="resultEmoji" class="text-5xl mb-1">🏆</div>
+        <h2 id="resultTitle" class="text-2xl font-black text-amber-300">大獲全勝！</h2>
+        <p id="resultSub" class="text-xs text-indigo-200 mt-1">你擊敗了對手，獨得獎金池！</p>
+
+        <div id="resultMoneyBadge" class="inline-flex items-center gap-1.5 mt-3 px-5 py-2 rounded-full bg-amber-400/20 border-2 border-amber-300 text-amber-300 text-xl font-black shadow-inner">
+          🪙 +$200
+        </div>
+
+        <!-- 雙方最終分數對比 -->
+        <div id="resultScoreCompare" class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-white/15">
+          <div class="bg-slate-900/50 rounded-2xl p-2.5">
+            <div class="text-xs text-sky-300 font-bold">😎 你</div>
+            <div id="resPlayerScore" class="text-2xl font-black text-white">0</div>
+            <div id="resPlayerAcc" class="text-[11px] text-indigo-300">答對 0/5 題</div>
+          </div>
+          <div class="bg-slate-900/50 rounded-2xl p-2.5">
+            <div id="resBotLabel" class="text-xs text-rose-300 font-bold">🤖 對手</div>
+            <div id="resBotScore" class="text-2xl font-black text-white">0</div>
+            <div id="resBotStatus" class="text-[11px] text-indigo-300">戰敗</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按鈕列 -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="replayLastMode()" class="gold-btn py-3 font-black text-sm">
+          🔥 再戰一局
+        </button>
+        <button onclick="goHome()" class="py-3 rounded-2xl bg-indigo-800/90 border-2 border-indigo-400/40 border-b-4 border-b-indigo-950 text-white font-black text-sm active:translate-y-0.5 transition">
+          🏠 返回大廳
+        </button>
+      </div>
+
+      <button onclick="shareGame(true)" class="w-full py-2.5 rounded-2xl bg-indigo-900/80 border border-indigo-400/40 text-indigo-100 text-xs font-bold active:scale-95 transition">
+        🔗 分享本局戰績給朋友
+      </button>
+
+      <!-- 展開本局題目與詳解回顧 -->
+      <div class="rounded-2xl bg-indigo-950/80 border border-indigo-400/30 overflow-hidden">
+        <button onclick="toggleReviewList()" class="w-full px-4 py-3 flex items-center justify-between text-left font-black text-sm text-amber-200 bg-indigo-900/60">
+          <span>📖 本局題目與詳解回顧 (<span id="reviewCount">0</span>題)</span>
+          <span id="reviewArrow" class="transition-transform">▼</span>
+        </button>
+        <div id="reviewList" class="divide-y divide-white/10 max-h-[55vh] overflow-y-auto p-3 space-y-3">
+          <!-- 由 JS 動態填入每題回顧 -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. 完整 64 題燃料電池系統期末考題庫（100% 完整內建）
+       ============================================================ */
+    const QUESTION_BANK = [
+      { id: 1, ch: 1, q: "氫氧燃料電池對外供電時，氫電極的極性、名稱與反應為何？", options: ["正極、陽極、氧化", "負極、陰極、還原", "負極、陽極、氧化", "正極、陰極、還原"], ans: 2, exp: "氫電極發生 H₂ → 2H⁺ + 2e⁻，失去電子的電極稱為陽極。發電時電子從這一端流經負載，因此它是負極。電解槽的陽極極性則相反。" },
+      { id: 2, ch: 1, q: "酸性氫氧燃料電池的陰極將 1 mol O₂ 完全還原為水時，需由電解質和外電路分別送入多少物質？", options: ["2 mol H⁺ 與 2 mol e⁻", "4 mol H⁺ 與 4 mol e⁻", "2 mol H⁺ 與 4 mol e⁻", "4 mol H⁺ 與 2 mol e⁻"], ans: 1, exp: "1 mol O₂ 含 2 mol 氧原子，須生成 2 mol H₂O。配平氫原子要補 4 mol H⁺，再補 4 mol 電子使總電荷歸零。質子走電解質，電子走外電路。" },
+      { id: 3, ch: 1, q: "鹼性氫氧燃料電池消耗 2 mol H₂ 時，陽極產水量、陰極耗水量與全電池淨產水量依序為何？", options: ["2、0、2 mol", "2、2、0 mol", "4、0、4 mol", "4、2、2 mol"], ans: 3, exp: "陽極反應為 2H₂ + 4OH⁻ → 4H₂O + 4e⁻，陰極反應為 O₂ + 2H₂O + 4e⁻ → 4OH⁻。相加後要扣除陰極消耗的水，全電池淨產水為 4 - 2 = 2 mol。" },
+      { id: 4, ch: 1, q: "單電池以 10 A 持續放電 60 s，法拉第效率為 100%，氫利用率為 80%。取 F = 96,485 C/mol，這段時間約需供入多少氫氣？", options: ["0.00249 mol", "0.00311 mol", "0.00389 mol", "0.00777 mol"], ans: 2, exp: "電荷量為 10 × 60 = 600 C。每莫耳氫轉移 2 mol 電子，故反應量為 600 ÷ (2 × 96,485) ≈ 0.00311 mol。此量只占進料的 80%，入口量應再除以 0.80。" },
+      { id: 5, ch: 1, q: "氫與氧的放熱反應在室溫下進行得很慢。加入適當觸媒後反應加快，最直接的原因為何？", options: ["觸媒提供活化能較低的反應路徑", "觸媒使反應物與產物的焓差增大", "觸媒提高每莫耳氫能釋出的電子數", "觸媒使反應物的平衡轉化率提高"], ans: 0, exp: "放熱量取決於反應起點與終點的焓差，反應速率則受活化能影響。觸媒使更多粒子能在相同溫度下跨越能障，反應的總焓變、電子計量與平衡常數都維持原值。" },
+      { id: 6, ch: 1, q: "三顆相同的單電池串聯，每顆均在 0.70 V、10 A 下工作。忽略接觸壓降，電堆端電壓、輸出電流與毛功率依序為何？", options: ["0.70 V、30 A、21 W", "2.10 V、10 A、21 W", "2.10 V、30 A、63 W", "0.70 V、10 A、7 W"], ans: 1, exp: "串聯時端電壓相加，得到 3 × 0.70 = 2.10 V。各單元通過同一個 10 A 電流，電堆功率為 2.10 × 10 = 21 W。若電流也乘以三，就會重複計入串聯顆數。" },
+      { id: 7, ch: 1, q: "大型電極改用雙極板整面集電，取代僅在電極邊緣接線。這項設計如何降低集電時的電壓損失？", options: ["提高電極材料本身的導電率", "使相鄰單電池改以並聯方式供電", "降低氫氧反應的活化能障", "縮短電子沿電極平面移動的距離"], ans: 3, exp: "邊緣接線使遠離接點的電子必須走較長的橫向路徑，增加電阻與 IR 壓降。整面集電使電流主要沿板厚方向傳遞，雙極板同時維持相鄰單元的串聯。" },
+      { id: 8, ch: 1, q: "拆開電堆後，觀察到各片雙極板周邊有對齊的供氣孔。這些孔在內部歧管設計中如何分配氣體？", options: ["堆疊成貫穿孔道，再分流至各單元的板面流道", "形成氫氣與空氣共用的入口，再由觸媒選擇氣體", "讓反應氣體直接穿過電解質，送至另一側電極", "取代板面流道，使供氣只沿電堆厚度方向流動"], ans: 0, exp: "周邊孔對齊後形成分配氣體的主通道，氣體再沿各片板面流道抵達電極。氫氣與空氣各有獨立的進出口，孔位和層間密封共同決定能否避免串漏。" },
+      { id: 9, ch: 1, q: "依講義的六類燃料電池比較表，下列哪一組電池與其主要載流離子配對正確？", options: ["鹼性燃料電池(AFC) 與 H⁺", "固態氧化物燃料電池(SOFC) 與 OH⁻", "熔融碳酸鹽燃料電池(MCFC) 與 CO₃²⁻", "直接甲醇燃料電池(DMFC) 與 O²⁻"], ans: 2, exp: "MCFC 以熔融碳酸鹽為電解質，傳遞 CO₃²⁻。表列 AFC 傳遞 OH⁻，傳統氧離子型 SOFC 傳遞 O²⁻，酸性 DMFC 傳遞 H⁺。燃料名稱本身無法決定載流離子。" },
+      { id: 10, ch: 1, q: "若希望提高全釩液流電池的可用儲能量，同時保留原有電堆與額定功率，應優先調整哪一項？", options: ["增加電堆串聯顆數，維持溶液總量", "增加兩側同濃度、可利用的活性溶液存量", "加大兩側空儲槽，維持溶液總量", "提高循環泵流率，維持活性物質莫耳數"], ans: 1, exp: "能釋出的總電量取決於可參與氧化還原的活性物質存量。增加同濃度溶液的體積可提高容量，電堆則主要決定可輸出的功率。只加大空槽並未增加活性物質。" },
+      { id: 11, ch: 1, q: "氫燃料電池電堆輸出直流電。若負載需使用交流電，應由哪一項周邊設備完成電力形式的轉換？", options: ["逆變器", "氣體壓縮機", "直流對直流轉換器", "熱交換器"], ans: 0, exp: "逆變器將直流電轉成交流電。直流對直流轉換器可改變直流電壓，輸出仍為直流。壓縮機調節供氣，熱交換器移轉熱量，兩者都屬於其他周邊功能。" },
+      { id: 12, ch: 1, q: "單電池有效幾何面積為 100 cm²，電流密度均為 0.80 A/cm²，負載電壓為 0.65 V。其面積功率密度與總功率依序為何？", options: ["0.52 W/cm²、0.52 W", "0.80 W/cm²、80 W", "0.65 W/cm²、65 W", "0.52 W/cm²、52 W"], ans: 3, exp: "面積功率密度為 iV = 0.65 × 0.80 = 0.52 W/cm²。乘上 100 cm² 得 52 W。也可先算出總電流 80 A，再以 0.65 V × 80 A 核對。" },
+      { id: 13, ch: 1, q: "一套完整系統淨輸出為 2 kW，質量 20 kg，體積 10 L。其比功率與體積功率密度依序為何？", options: ["0.20 kW/kg、0.10 kW/L", "0.10 kW/kg、0.20 kW/L", "10 kW/kg、5 kW/L", "5 kW/kg、10 kW/L"], ans: 1, exp: "比功率以質量為分母 2 ÷ 20 = 0.10 kW/kg。體積功率密度以體積為分母 2 ÷ 10 = 0.20 kW/L。這兩個量描述單位質量與單位體積可提供的功率，計算時都應採用相同的系統範圍。" },
+      { id: 14, ch: 1, q: "100 顆單電池串聯，每顆在 0.65 V、80 A 下工作。若輔機與電力轉換共消耗 0.70 kW，穩定運轉 2 小時後，負載可取得多少電能？", options: ["4.50 kWh", "5.20 kWh", "9.00 kWh", "10.40 kWh"], ans: 2, exp: "電堆毛功率為 100 × 0.65 × 80 = 5,200 W 即 5.20 kW。扣除 0.70 kW 後，負載取得 4.50 kW。再乘以 2 h 得 9.00 kWh，若未扣除輔機與轉換損失才會得到 10.40 kWh。" },
+      { id: 15, ch: 2, q: "在定溫、定壓下，若燃料電池以可逆方式運作，且唯一的非膨脹功為電功，最大輸出電功應如何表示？", options: ["-ΔH", "-ΔG", "TΔS", "ΔG - ΔH"], ans: 1, exp: "定溫定壓下，可逆過程能對外提供的最大非膨脹功等於吉布斯自由能的下降量。發電反應的 ΔG 為負，對外輸出取正值，故用 -ΔG。焓變還包含熱交換的貢獻。" },
+      { id: 16, ch: 2, q: "25°C 時，每 1 mol H₂ 反應生成液態水，ΔH = -285.84 kJ/mol，ΔG = -237.20 kJ/mol。定溫定壓可逆操作時，系統與環境如何交換熱？", options: ["吸收 48.64 kJ", "吸收 237.20 kJ", "放出 237.20 kJ", "放出 48.64 kJ"], ans: 3, exp: "可逆熱量為 TΔS = ΔH - ΔG。代入得 -285.84 - (-237.20) = -48.64 kJ/mol。負號表示熱由系統流向環境，其餘 237.20 kJ 可作為最大輸出電功。" },
+      { id: 17, ch: 2, q: "資料表同時列出不同溫度下的標準反應自由能 ΔG°。使用表中數值時，應如何解讀上標「°」？", options: ["表示採用標準參考態，仍須選擇相符的溫度", "表示該數值一律在 0°C 下測得", "表示該數值一律在 25°C 下測得", "表示反應已達平衡，自由能變化為零"], ans: 0, exp: "標準態指定各物質的參考狀態，講義採標準壓力 1 bar。標準自由能仍隨溫度而變，因此必須選擇題目指定的溫度和水的相態。上標「°」本身沒有指明溫度。" },
+      { id: 18, ch: 2, q: "取 H₂ 的莫耳質量為 2.0 g/mol，F = 96,485 C/mol。單電池將 2.0 g 氫全部用於發電，電子均經外電路，能以 10 A 恆流供電約多久？", options: ["1.34 h", "2.68 h", "5.36 h", "10.72 h"], ans: 2, exp: "2.0 g 氫相當於 1.0 mol H₂，可轉移 2.0 mol 電子。總電量為 2 × 96,485 = 192,970 C。以 10 C/s 放電可維持 19,297 s，除以 3,600 s/h 後得 5.36 h。" },
+      { id: 19, ch: 2, q: "200°C 下，氫氧反應生成水蒸氣時，每消耗 1 mol H₂ 的標準反應自由能變化為 -220.4 kJ。取 F = 96,485 C/mol，標準可逆電壓約為多少？", options: ["0.00114 V", "0.571 V", "2.284 V", "1.142 V"], ans: 3, exp: "每 1 mol H₂ 轉移 2 mol 電子，故可逆電壓為 -ΔG°/(2F)。先將 220.4 kJ 換成 220,400 J，再除以 192,970 C 得 1.142 J/C，即 1.142 V。漏掉能量單位轉換會小一千倍。" },
+      { id: 20, ch: 2, q: "一顆實際氫氧燃料電池已接上高阻抗電壓計，外部電流可視為零。此時對開路電壓與外部輸出功率的判斷何者正確？", options: ["電壓與功率都必須為零", "電壓可為正值，外部輸出功率為零", "開路電壓等於熱值等效電壓，功率最大", "開路電壓一旦低於可逆值，就必有外部電流"], ans: 1, exp: "外部功率 P = VI，開路時 I = 0，所以即使端電壓為正也沒有外部電功率。跨膜滲透或混合電位可使實測開路電壓低於理論可逆值，這並不要求外電路有電流。" },
+      { id: 21, ch: 2, q: "甲醇完全氧化時，每 1 mol 甲醇的自由能下降量為 698.2 kJ，轉移 6 mol 電子。若把反應式改寫成消耗 2 mol 甲醇，可逆電壓如何改變？", options: ["變為原來的一半", "維持原值", "變為原來的兩倍", "變為原來的四倍"], ans: 1, exp: "反應式乘二後，自由能下降量為 1,396.4 kJ，轉移電量也增加至 12F。兩者相除仍等於 698,200/(6F) ≈ 1.206 V。只調整分子或分母會使反應基準不一致。" },
+      { id: 22, ch: 2, q: "一部理想熱機的高溫熱庫為 400°C，低溫熱庫為 50°C。其卡諾效率上限最接近哪個數值？", options: ["12.5%", "48.0%", "52.0%", "87.5%"], ans: 2, exp: "高、低溫熱庫的絕對溫度分別約為 673 K 與 323 K。代入 1 - 323/673 約得 0.520。直接用 1 - 50/400 會得到 87.5%，因使用攝氏溫度比而高估上限。" },
+      { id: 23, ch: 2, q: "同一燃料電池使用相同的氫氣量並輸出相同的電能。改用低位熱值(LHV)取代高位熱值(HHV)計算效率，結果為何？", options: ["效率較高，因為分母未計入水蒸氣冷凝放熱", "效率較低，因為分母未計入水蒸氣冷凝放熱", "效率較高，因為電堆輸出的電能增加", "效率相同，因為兩種熱值都採用相同的水相態"], ans: 0, exp: "HHV 將產物水冷凝成液態時釋出的熱計入燃料熱值，LHV 則以水蒸氣為產物。氫氣的 LHV 較小，固定電輸出除以較小的燃料能量，得到的效率數值較高。" },
+      { id: 24, ch: 2, q: "25°C 生成液態水時，每莫耳氫最多可輸出 237.2 kJ 電功。若氫的 HHV 為 285.84 kJ/mol，完全利用氫氣時的可逆電效率上限約為多少？", options: ["17.0%", "66.0%", "100.0%", "83.0%"], ans: 3, exp: "可逆電效率上限為最大電功除以輸入燃料的熱值，237.2 ÷ 285.84 × 100% ≈ 83.0%。其餘約 17.0% 在此條件下以熱傳給環境，即使過程可逆也有此項熱交換。" },
+      { id: 25, ch: 2, q: "以入口氫的 HHV 為基準，甲電池工作電壓 0.70 V、氫利用率 0.95，乙電池工作電壓 0.80 V、氫利用率 0.80。忽略輔機，兩者的效率何者較高？", options: ["乙較高，因為其工作電壓較高", "甲較高，因為利用率與電壓的乘積較大", "兩者相同，因為氫的 HHV 相同", "乙較高，因為其未反應氫的比例較大"], ans: 1, exp: "在相同熱值基準下，比較利用率與工作電壓的乘積即可。甲為 0.95 × 0.70 = 0.665 V，乙為 0.80 × 0.80 = 0.640 V。兩者除以 1.481 V，分別得到 44.9% 和 43.2%。" },
+      { id: 26, ch: 2, q: "理想混合氣體總壓為 200 kPa，氫的莫耳分率為 0.50。若標準壓力為 100 kPa，氫分壓與氫活度依序為何？", options: ["200 kPa、2.0", "100 kPa、0.50", "100 kPa、1.0", "50 kPa、0.50"], ans: 2, exp: "氫分壓等於莫耳分率乘以總壓，0.50 × 200 = 100 kPa。理想氣體活度用分壓除以標準壓力，得到 100 ÷ 100 = 1.0。莫耳分率與活度在此例並不相等。" },
+      { id: 27, ch: 2, q: "對反應 H₂ + ½O₂ → H₂O，維持溫度、氧活度與水活度不變，只把氫活度加倍。反應商 Q 與可逆電壓將如何改變？", options: ["Q 減半，電壓上升", "Q 減半，電壓下降", "Q 加倍，電壓上升", "Q 加倍，電壓下降"], ans: 0, exp: "氫活度位於反應商的分母，氫活度加倍後 Q 變為原來的一半。由能斯特式可得電壓變化為 -(RT/2F) ln(1/2) = (RT/2F) ln 2，故電壓上升。" },
+      { id: 28, ch: 2, q: "在同一溫度下，氫與氧分壓均加倍。情況甲的產物為水蒸氣，水蒸氣分壓也加倍。情況乙的產物為純液水，水活度固定為 1。乙的可逆電壓增量是甲的幾倍？", options: ["1/3 倍", "1 倍", "2 倍", "3 倍"], ans: 3, exp: "能斯特式中氫與氧的壓力次方合計為 1 + 1/2。水蒸氣分壓也提高時，須減去 1，留下 1/2。純液水活度固定時則保留 3/2。同一壓力比下，兩者的增量比為 (3/2) ÷ (1/2) = 3。" },
+      { id: 29, ch: 2, q: "200°C 下以氫莫耳分率 0.30 的混合氣取代純氫，總壓及其餘活度不變。取 T = 473.15 K、R = 8.314 J/(mol·K)、F = 96,485 C/mol、ln(0.30) ≈ -1.204，可逆電壓約改變多少？", options: ["下降 24.5 mV", "上升 24.5 mV", "下降 7.3 mV", "上升 7.3 mV"], ans: 0, exp: "新舊氫分壓比為 0.30。由能斯特式，電壓變化為 [8.314 × 473.15 / (2 × 96,485)] × (-1.204) ≈ -0.02454 V，即下降 24.5 mV。0.70 是減少的比例，不能當作新舊分壓比。" },
+      { id: 30, ch: 2, q: "50 顆氫燃料電池串聯，電流為 20 A，氫利用率為 80%，法拉第效率為 100%。取 F = 96,485 C/mol，全堆入口氫氣流率約為多少？", options: ["0.00518 mol/s", "0.000130 mol/s", "0.00415 mol/s", "0.00648 mol/s"], ans: 3, exp: "每顆都以 20 A 進行反應，全堆耗氫率為 50 × 20 ÷ (2 × 96,485) ≈ 0.00518 mol/s。這只占入口供氫的 80%，再除以 0.80 得 0.00648 mol/s。" },
+      { id: 31, ch: 3, q: "電極處於動態平衡，交換電流密度大於零。此時量到的淨電流為零，原因為何？", options: ["電極表面的氧化與還原都已停止", "交換電流只流過外部負載", "氧化與還原的分電流大小相等、方向相反", "正反應轉移的電子數大於逆反應"], ans: 2, exp: "平衡時界面仍持續交換電子，兩個方向的分電流互相抵銷。i₀ 描述各方向在平衡時交換電子的快慢，即使 i₀ 很大，淨電流仍為零。" },
+      { id: 32, ch: 3, q: "根據 Butler-Volmer 式，在哪一種情況下，最適合用單一方向的 Tafel 直線估計反應動力學？", options: ["一個方向的指數項遠大於另一項，且其他損失已排除", "過電位接近零，氧化與還原分電流大小相近", "反應物表面濃度接近零，電流已受擴散限制", "以未校正的總壓降代表活化損失，且接觸電阻很大"], ans: 0, exp: "當一個方向的反應占優勢時，可忽略較小的指數項，取對數後得到直線關係。接近平衡時兩項都重要，若傳質或歐姆壓降明顯，也會扭曲斜率。" },
+      { id: 33, ch: 3, q: "某電極符合 η = A ln(i/i₀)，其中 A = 0.060 V。固定工作電流密度，若 i₀ 提高為原來的 10 倍，取 ln 10 ≈ 2.303，活化損失約改變多少？", options: ["增加 0.060 V", "減少 0.060 V", "增加 0.138 V", "減少 0.138 V"], ans: 3, exp: "將 i₀ 換成 10i₀ 後，對數內的比值縮小為原先的十分之一。新舊損失之差為 -A ln 10 ≈ -0.060 × 2.303 = -0.138 V。若直接減去 0.060 V，就混用了兩種對數底數。" },
+      { id: 34, ch: 3, q: "氫氣穿過質子交換膜並在陰極直接反應，為何可能使實測開路電壓低於可逆電壓？", options: ["氫氣穿透形成與外部負載串聯的接觸電阻", "陰極發生額外反應，形成內部負載及混合電位", "氫氣穿透改變了氫氧反應的標準自由能", "穿透使陽極氧分壓升高，可逆電壓因而降低"], ans: 1, exp: "部分氫在陰極被氧化，與氧還原反應同時發生，使陰極偏離理想平衡電位。這部分燃料未經外部負載做功，所以外部電流為零時仍可能耗氫並出現電壓損失。" },
+      { id: 35, ch: 3, q: "10 cm² 的單電池在開路時每秒耗氫 0.0034 cm³。若全歸因於內部反應，取莫耳體積 22,400 cm³/mol、F = 96,485 C/mol，等效漏失電流密度約為多少？", options: ["0.293 mA/cm²", "1.46 mA/cm²", "2.93 mA/cm²", "29.3 mA/cm²"], ans: 2, exp: "先換算耗氫率，0.0034 ÷ 22,400 ≈ 1.52 × 10⁻⁷ mol/s。乘以 2F 約得 0.0293 A，即 29.3 mA。再除以 10 cm² 得 2.93 mA/cm²。若要歸因於穿透，還須排除外漏與量測背景。" },
+      { id: 36, ch: 3, q: "一片膜的厚度為 50 μm (0.0050 cm)，質子導電率為 0.10 S/cm。在 0.80 A/cm² 下，僅由這片膜造成的歐姆壓降為何？", options: ["0.040 V", "0.050 V", "0.400 V", "0.500 V"], ans: 0, exp: "膜的面積比電阻為厚度除以導電率 0.0050 ÷ 0.10 = 0.050 Ω·cm²。壓降為電流密度乘以面積比電阻，0.80 × 0.050 = 0.040 V。若還有接觸電阻，單電池的總歐姆壓降會更高。" },
+      { id: 37, ch: 3, q: "低溫燃料電池的極化曲線在高電流端向下急彎。依極限電流模型，哪個變化最能解釋此趨勢？", options: ["觸媒層表面反應物濃度逐漸接近入口值", "電雙層的儲存電荷開始穩定供應直流電", "膜的離子導電率隨電流提高而同步上升", "反應物補給跟不上消耗，表面濃度趨近於零"], ans: 3, exp: "電流愈高，反應物消耗愈快。當流道與多孔層的補給能力逼近極限，反應表面濃度大幅降低，傳質損失快速增加。曲線形狀只能提示此機制，仍須用其他量測確認。" },
+      { id: 38, ch: 3, q: "簡化模型給出傳質損失 η = -B ln(1 - i/i_l)。若 B = 0.050 V，i_l = 1.00 A/cm²，i = 0.90 A/cm²，且 ln(0.10) ≈ -2.303，η 約為多少？", options: ["0.00527 V", "0.115 V", "0.230 V", "0.0347 V"], ans: 1, exp: "先算 1 - i/i_l = 1 - 0.90 = 0.10。代入後為 -0.050 × (-2.303) ≈ 0.115 V。若誤把 0.90 當作對數的輸入，就會低估接近極限電流時的損失。" },
+      { id: 39, ch: 3, q: "若單電池的面積功率密度為 p = iV，且 V 隨電流密度平滑下降，在曲線內部的最大功率點應滿足哪個條件？", options: ["dV/di = 0", "V - i(dV/di) = 0", "V + i(dV/di) = 0", "2V + i(dV/di) = 0"], ans: 2, exp: "對乘積 iV 使用乘法微分法則，得到 dp/di = V + i(dV/di)。在內部峰值處斜率為零且由正轉負，代表增加電流帶來的功率增益恰被電壓下降抵銷。" },
+      { id: 40, ch: 3, q: "等效電路由串聯電阻 0.010 Ω 與一組並聯的 0.020 Ω 電阻及 5.0 F 電容組成。切斷 10 A 電流後，瞬間電壓回升量與慢速恢復時間常數依序為何？", options: ["0.20 V、0.050 s", "0.30 V、0.150 s", "0.10 V、0.050 s", "0.10 V、0.100 s"], ans: 3, exp: "瞬間消失的是串聯電阻的壓降，10 × 0.010 = 0.10 V。電容電壓無法瞬間改變，較慢的恢復由並聯支路決定，時間常數為 0.020 × 5.0 = 0.100 s。" },
+      { id: 41, ch: 3, q: "使用三電極系統進行循環伏安量測時，哪一項正確描述了參考電極的功能？", options: ["提供穩定的電位基準，理想上幾乎沒有電流流過", "承擔工作電極反應所需的全部對向電流", "提供待測觸媒表面，直接量測催化反應電流", "利用轉速改變擴散層厚度，控制反應物供應"], ans: 0, exp: "儀器以參考電極為基準控制工作電極的電位。電流主要在工作電極與對電極之間流動，可避免參考電極因通過明顯電流而極化，降低基準電位偏移。" },
+      { id: 42, ch: 3, q: "要判斷氧還原反應是否生成可溶性的 H₂O₂，旋轉環盤電極(RRDE)比單純旋轉圓盤電極多了哪一項量測能力？", options: ["由單一轉速下的極限電流求出鉑的總質量", "用外環偵測從圓盤傳出的反應產物", "用外環直接量測圓盤催化層的電子電阻", "用兩電極的電位差直接求得膜內質子導電率"], ans: 1, exp: "圓盤進行氧還原，流動的溶液可將生成的過氧化氫帶到外環。將環電位設定在可偵測該產物的範圍，即能利用環電流取得產物資訊，補足只量圓盤總電流的限制。" },
+      { id: 43, ch: 3, q: "阻抗圖呈單一理想半圓，歐姆電阻與一組並聯的電荷轉移電阻、電容串聯。高、低頻實軸截距依序為 0.050 與 0.250 Ω·cm²。電荷轉移電阻的面積歸一值為何？", options: ["0.050 Ω·cm²", "0.125 Ω·cm²", "0.200 Ω·cm²", "0.250 Ω·cm²"], ans: 2, exp: "高頻時電容阻抗很小，左截距代表串聯電阻。低頻時電容近似開路，右截距包含串聯與電荷轉移兩項。取半圓直徑 0.250 - 0.050 = 0.200 Ω·cm²，才得到電荷轉移項。" },
+      { id: 44, ch: 3, q: "兩套等效電路都能以很小的殘差擬合同一張阻抗圖。若要判斷某個弧是否與氧氣傳輸有關，哪一項後續研究最有說服力？", options: ["固定氧濃度，增加擬合元件直到殘差接近零", "只以小數點後更多位數比較單次擬合誤差", "只量單一操作點，依弧的大小判定氧傳輸速率", "控制其他條件，改變氧濃度或流量並交叉量測"], ans: 3, exp: "不同模型可能產生相近的阻抗響應。若改變氧濃度或流量後，特定弧依傳輸假說出現可重現的變化，再配合極化曲線等獨立量測，便比單次擬合多了一項機制證據。" },
+      { id: 45, ch: 3, q: "有效面積 25 cm² 的單電池原以 20 A 放電，斷流時電壓從 0.650 V 瞬間回升至 0.730 V，再緩慢回升至 0.900 V。估得的歐姆面積比電阻為何？", options: ["0.0040 Ω·cm²", "0.100 Ω·cm²", "0.213 Ω·cm²", "0.313 Ω·cm²"], ans: 1, exp: "只取瞬間回升的 0.080 V，除以 20 A 得歐姆電阻 0.0040 Ω。再乘以 25 cm² 得 0.100 Ω·cm²。後續緩慢回升的 0.170 V 含有其他極化恢復的貢獻。" },
+      { id: 46, ch: 3, q: "降低入口濕度後，量到的高頻電阻(HFR)上升。若要判斷膜是否乾燥，哪一個結論最符合量測所能支持的範圍？", options: ["膜失水可能使電阻增加，仍須檢查層間接觸", "電阻增量可全部換算成膜厚度的增加量", "高頻電阻只反映氧在流道內的擴散阻力", "高頻電阻上升代表鉑活性面積按比例減少"], ans: 0, exp: "膜失水會降低質子導電率，使膜電阻增加。但高頻電阻也含電子導體和接觸電阻。若夾持力或接觸面狀態改變，也可能造成相同趨勢，因此需再做對照。" },
+      { id: 47, ch: 3, q: "電極面積為 5 cm²，鉑載量為 0.4 mg/cm²。扣除雙電層背景後，氫吸附電荷為 0.252 C。若單層吸附電荷為 210 μC/cm²，鉑的質量比活性表面積約為多少？", options: ["6 m²/g", "24 m²/g", "60 m²/g", "120 m²/g"], ans: 2, exp: "總鉑量為 5 × 0.4 = 2.0 mg，即 0.0020 g。可及鉑面積為 0.252 ÷ (210 × 10⁻⁶) = 1,200 cm²，即 0.12 m²。除以鉑質量後得 0.12 ÷ 0.0020 = 60 m²/g。" },
+      { id: 48, ch: 3, q: "由零電流向上掃描時，快速掃描得到的電壓高於慢速掃描。若目標是取得接近穩態的極化曲線，應如何處理？", options: ["以較快的曲線代表穩態，因為耗時較短", "把兩條曲線逐點平均，直接消除暫態影響", "只取兩條曲線各自的最大功率點連線", "逐步降低掃描速率至曲線重合，或逐點等電壓穩定"], ans: 3, exp: "掃描速度過快時，電雙層及氣水分布可能尚未完成調整，表觀性能因而偏高。若繼續降低速率後曲線不再明顯改變，或在各電流點等到電壓穩定，才較接近穩態。" },
+      { id: 49, ch: 4, q: "全氟磺酸(PFSA)膜充分水合時，哪一項最能說明質子在膜內的傳導方式？", options: ["含氟主鏈解離，釋出可移動的氟離子", "磺酸根沿整片膜移動，質子固定在側鏈上", "磺酸根固定於側鏈，質子藉含水微區移動", "電子沿疏水主鏈傳遞，並在膜內轉變成質子"], ans: 2, exp: "磺酸基解離後留下固定的磺酸根，附近形成親水微區。質子可隨水合物種移動，也可經氫鍵網絡轉移。失水時微區連通性變差，質子傳導便受阻。" },
+      { id: 50, ch: 4, q: "某質子交換膜的當量重 EW 為 1,100 g/eq。以每克乾膜所含的毫當量表示，其離子交換容量 IEC 約為多少？", options: ["0.000909 meq/g", "0.909 meq/g", "1.10 meq/g", "909 meq/g"], ans: 1, exp: "當量重表示每一當量交換位點對應的乾膜質量，取倒數得 1/1,100 eq/g。再以 1 eq = 1,000 meq 換算，得到 1,000/1,100 ≈ 0.909 meq/g。位點數之外，膜的含水量也會影響導電率。" },
+      { id: 51, ch: 4, q: "比較低溫 PFSA 膜與約 150 至 180°C 操作的磷酸摻雜 PBI 膜，後者在系統設計上有何特點？", options: ["主要靠液水維持傳導，因此需更強的外部加濕", "以磷酸作電子導體，因此可移除電極碳載體", "以低溫冷凝維持質子傳導，因此需增加排水量", "通常可減少外部加濕需求，但要管理磷酸流失"], ans: 3, exp: "摻雜的磷酸提供高溫質子傳導所需的酸性環境，系統通常不需外部加濕，產物水也較少凝結。長期操作仍須考慮酸流失、重新分布與高酸負載造成的穩定性問題。" },
+      { id: 52, ch: 4, q: "陰極觸媒層中的鉑顆粒能接觸氧氣與導電碳，但與離聚物網絡隔離。即使供氧充足，這些顆粒的利用率仍偏低，最直接的原因為何？", options: ["碳載體無法提供氧還原所需的氫分子", "離聚物未能把電子送至外部負載", "缺少通往反應位點的質子傳輸路徑", "氧氣須穿過質子交換膜才能抵達陰極"], ans: 2, exp: "陰極氧還原需要氧氣、電子與質子同時抵達活性表面。導電碳提供電子，含水離聚物提供質子。若離聚物未連通，即使鉑顆粒暴露於氧氣，也難以維持反應。" },
+      { id: 53, ch: 4, q: "在酸性 PEMFC 陰極，若 1 個 O₂ 分子經兩電子還原路徑反應，直接生成的產物及其材料意義為何？", options: ["生成 2H₂O，使陰極產水增加", "生成 H₂O₂，其衍生自由基可能攻擊膜材", "生成 H₂，使氫氣穿透量增加", "生成 2OH⁻，使膜的質子導電率提高"], ans: 1, exp: "兩電子路徑為 O₂ + 2H⁺ + 2e⁻ → H₂O₂，四電子路徑才會生成 2H₂O。過氧化氫在特定條件下可衍生高反應性的自由基，選觸媒時要同時評估產物選擇性與耐久性。" },
+      { id: 54, ch: 4, q: "在 PEMFC 中，微孔層(MPL)通常位於哪裡，主要用來調整什麼？", options: ["膜與膜之間，調整酸性位點的化學組成", "兩片雙極板之間，調整冷卻液的導電率", "膜與觸媒層之間，阻止質子到達反應表面", "氣體擴散層基材與觸媒層之間，調整接觸和水分分布"], ans: 3, exp: "微孔層常由碳黑與 PTFE 組成，在較粗的氣體擴散層基材與觸媒層之間形成過渡。它能改變孔徑與潤濕特性，影響氣體通路和排水，也影響兩層的接觸。" },
+      { id: 55, ch: 4, q: "PEMFC 發電時，膜在陰極側的含水量較高。此時電滲拖曳與由含水量差引起的回擴散，方向依序為何？", options: ["兩者均由陽極往陰極", "兩者均由陰極往陽極", "陰極往陽極、陽極往陰極", "陽極往陰極、陰極往陽極"], ans: 3, exp: "質子由陽極穿膜到陰極，沿途攜帶水，形成電滲拖曳。若陰極較濕，水又會沿含水量梯度往較乾的陽極擴散。兩股通量方向相反，淨移動方向取決於各自大小。" },
+      { id: 56, ch: 4, q: "50 顆單電池串聯，以 20 A 運轉，法拉第效率為 100%。取 F = 96,485 C/mol、水的莫耳質量為 18.016 g/mol，全電堆每分鐘由反應新生成多少水？", options: ["0.0934 g", "0.112 g", "5.60 g", "11.2 g"], ans: 2, exp: "每轉移 2 mol 電子產生 1 mol 水。全堆產水率為 50 × 20 ÷ (2 × 96,485) ≈ 0.00518 mol/s。乘以 18.016 g/mol 及 60 s/min，得 5.60 g/min。跨膜拖曳只搬運已有的水。" },
+      { id: 57, ch: 4, q: "空氣原為 20°C、相對濕度 70%，在總壓不變且無水分進出的條件下加熱至 60°C。兩溫度的飽和蒸氣壓依序為 2.338 與 19.94 kPa，新的相對濕度約為多少？", options: ["11.7%", "8.21%", "70.0%", "59.7%"], ans: 1, exp: "原本的水蒸氣分壓為 0.70 × 2.338 ≈ 1.637 kPa。總壓與組成不變，該分壓也維持不變。升溫後飽和蒸氣壓增加，新的相對濕度為 1.637 ÷ 19.94 × 100% ≈ 8.21%。" },
+      { id: 58, ch: 4, q: "乾空氣入口模型給出出口水蒸氣分壓 p = 0.42P/(λ + 0.21)。若出口絕對壓力 P 為 110 kPa、空氣化學計量比 λ 為 2，70°C 的飽和蒸氣壓為 31.19 kPa，出口相對濕度約為多少？", options: ["67.0%", "19.0%", "20.9%", "74.1%"], ans: 0, exp: "先求分壓 0.42 × 110 ÷ (2 + 0.21) ≈ 20.90 kPa，再除以同溫飽和蒸氣壓，20.90 ÷ 31.19 ≈ 0.670。若除以總壓，所得 19.0% 是水蒸氣莫耳分率。" },
+      { id: 59, ch: 4, q: "在乾入口簡化模型中，若負載、出口溫度和壓力固定，為了散熱而大幅增加同一股反應空氣的流量，最應注意哪項副作用？", options: ["水蒸氣分壓隨總風量提高，出口更易凝結", "產水被更多空氣稀釋，膜失水的風險增加", "反應產水率與空氣流量同比例增加，導致淹水", "空氣流量增加使膜的酸性位點數同步增加"], ans: 1, exp: "固定負載下，反應產水率主要由電流決定。更多乾空氣會降低水蒸氣莫耳分率，固定出口壓力和溫度時，相對濕度隨之下降。滿足冷卻需求的風量可能超出保水所需的範圍。" },
+      { id: 60, ch: 4, q: "電堆毛功率為 10 kW，單電池平均電壓 0.65 V，水蒸氣基準的熱中性電壓為 1.25 V。若產熱全由冷卻水帶走，水溫升高 10 K，比熱為 4,180 J/(kg·K)，所需水流率約為多少？", options: ["0.0221 kg/s", "0.239 kg/s", "0.221 kg/s", "0.460 kg/s"], ans: 2, exp: "先算排熱率 10,000 × (1.25/0.65 - 1) ≈ 9,231 W。由熱平衡，水流率為 9,231 ÷ (4,180 × 10) ≈ 0.221 kg/s。若直接把 10 kW 當成熱負荷，便會得到 0.239 kg/s。" },
+      { id: 61, ch: 4, q: "金屬泡棉雙極板由兩層金屬泡棉夾住一片實心金屬片。這三層如何分工？", options: ["實心片隔開兩側氣體，泡棉提供各側氣體分配路徑", "實心片傳導質子，兩側泡棉負責阻隔氣體", "兩側泡棉提供氣密屏障，實心片孔隙供氣體擴散", "兩側泡棉共用同一股氣流，實心片僅用於支撐"], ans: 0, exp: "連通的泡棉孔隙可取代部分加工流道，讓反應氣體在各自一側分布。中間的實心金屬片與邊緣密封件維持兩側分隔，設計時還要評估壓縮接觸與耐蝕性。" },
+      { id: 62, ch: 4, q: "某流場的入口與出口通道彼此不直接相通，氣體必須穿過氣體擴散層才能到達出口。這是哪種流場，主要代價為何？", options: ["平行流場，單一流道堵塞可能造成分流不均", "蛇形流場，較長的連續路徑可能使壓降增加", "柱狀流場，氣體可能集中通過低阻力區域", "交指流場，受迫穿流可能提高壓降與供氣耗功"], ans: 3, exp: "交指流場利用不連通的入口與出口通道，把氣體導入多孔擴散層。穿流可改善部分區域的反應物供應與排水，但也要克服多孔介質的流動阻力，因而增加供氣負擔。" },
+      { id: 63, ch: 4, q: "100 顆單電池串聯，工作電流為 100 A。加壓後每顆的毛電壓增益約為 0.110 V，扣除壓縮耗功後，每顆的等效淨增量為 0.0163 V。其餘耗功不變，系統淨輸出增加多少？", options: ["1.63 W", "937 W", "163 W", "1,100 W"], ans: 2, exp: "將每顆淨增量乘以串聯顆數，得全堆等效淨增電壓 100 × 0.0163 = 1.63 V。乘上 100 A 得 163 W。若改用 0.110 V，算得的 1,100 W 是毛增益，其中約 937 W 用於壓縮。" },
+      { id: 64, ch: 4, q: "一體式再生燃料電池以 1.80 V 電解製氫，再以 0.65 V 發電。氫氣全數回收使用，兩模式法拉第效率均為 100%，忽略輔機及儲存損失，電能往返效率約為多少？", options: ["36.1%", "63.9%", "72.2%", "276.9%"], ans: 0, exp: "每莫耳氫在兩種模式下均對應 2F 的電量。回收電能為 2F × 0.65，投入電能為 2F × 1.80。相除後電量消去，得到 0.65/1.80 ≈ 36.1%。實際系統還有額外耗能。" }
+    ];
+
+    /* ============================================================
+       2. 競技場與對手設定
+       ============================================================ */
+    const ARENAS = [
+      { id: 0, name: "新竹實驗室", icon: "🌱", fee: 100, prize: 200, count: 5, botAcc: 0.62, botSpeed: [4.0, 9.5], tag: "普通AI" },
+      { id: 1, name: "燃料電堆場", icon: "⚡", fee: 500, prize: 1000, count: 7, botAcc: 0.74, botSpeed: [3.2, 8.0], tag: "進階AI" },
+      { id: 2, name: "白金觸媒殿", icon: "🔥", fee: 2000, prize: 4000, count: 10, botAcc: 0.84, botSpeed: [2.5, 6.8], tag: "困難AI" },
+      { id: 3, name: "能源之王桌", icon: "👑", fee: 5000, prize: 10000, count: 10, botAcc: 0.92, botSpeed: [1.8, 5.2], tag: "魔王AI" }
+    ];
+
+    const BOT_PROFILES = [
+      { name: "交大氫氣王", avatar: "🧪" },
+      { name: "成大電化學阿豪", avatar: "⚡" },
+      { name: "清大白金觸媒姊", avatar: "👩‍🔬" },
+      { name: "台科質子哥", avatar: "🔋" },
+      { name: "中央雙極板大師", avatar: "🛠️" },
+      { name: "陽明交大能斯特", avatar: "📐" },
+      { name: "台大熱力學卷王", avatar: "📚" },
+      { name: "北科法拉第戰神", avatar: "🚀" }
+    ];
+
+    /* ============================================================
+       3. 玩家存檔狀態 (localStorage)
+       ============================================================ */
+    const STORAGE_KEY = "fc_quiz_king_save_v1";
+    let saveData = {
+      coins: 1000,
+      wins: 0,
+      streak: 0,
+      bestStreak: 0,
+      wrongIds: [],
+      bgmOn: true,
+      sfxOn: true
+    };
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          saveData = { ...saveData, ...parsed };
+          if (!Array.isArray(saveData.wrongIds)) saveData.wrongIds = [];
+        }
+      } catch (e) {}
+    }
+
+    function writeSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+      } catch (e) {}
+    }
+
+    function getRankTitle(coins) {
+      if (coins >= 20000) return "👑 氫能之神";
+      if (coins >= 10000) return "🔥 白金觸媒大師";
+      if (coins >= 4000)  return "⚡ 電堆工程師";
+      if (coins >= 1500)  return "🧪 電化學高手";
+      return "🌱 新手研究生";
+    }
+
+    /* ============================================================
+       4. Web Audio API 音樂合成器 (BGM) 與超爽音效 / 震動引擎
+       ============================================================ */
+    let audioCtx = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let bgmFastMode = false;
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    // 震動 + iOS Safari 重低音觸覺補償
+    function triggerHaptic(pattern, bassFreq = 75, bassDur = 0.08, bassGain = 0.25) {
+      if (!saveData.sfxOn) return;
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+
+      // 針對 iPhone / 桌機提供低頻觸覺重低音震動感
+      if (audioCtx && audioCtx.state === "running") {
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(bassFreq, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + bassDur);
+          gain.gain.setValueAtTime(bassGain, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + bassDur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + bassDur);
+        } catch (e) {}
+      }
+    }
+
+    // 輕快洗腦的知識王風格循環 BGM
+    const BGM_MELODY = [523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 659.25, 523.25, 0, 440.00, 523.25, 587.33, 659.25, 783.99, 0];
+    const BGM_BASS   = [130.81, 0, 130.81, 196.00, 146.83, 0, 146.83, 196.00, 110.00, 0, 110.00, 164.81, 146.83, 0, 196.00, 0];
+
+    function startBgm() {
+      if (!saveData.bgmOn) return;
+      initAudio();
+      if (bgmTimer) clearInterval(bgmTimer);
+      const intervalMs = bgmFastMode ? 145 : 185;
+      bgmTimer = setInterval(() => {
+        if (!saveData.bgmOn || !audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime;
+        const idx = bgmStep % BGM_MELODY.length;
+
+        // 主旋律 (馬林巴電音感)
+        const mFreq = BGM_MELODY[idx];
+        if (mFreq > 0) {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(bgmFastMode ? mFreq * 1.06 : mFreq, now);
+          g.gain.setValueAtTime(0.055, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        // 貝斯線
+        const bFreq = BGM_BASS[idx];
+        if (bFreq > 0) {
+          const bOsc = audioCtx.createOscillator();
+          const bg = audioCtx.createGain();
+          bOsc.type = "sine";
+          bOsc.frequency.setValueAtTime(bFreq, now);
+          bg.gain.setValueAtTime(0.07, now);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          bOsc.connect(bg);
+          bg.connect(audioCtx.destination);
+          bOsc.start(now);
+          bOsc.stop(now + 0.17);
+        }
+
+        // 輕脆節拍 (Hi-hat)
+        if (idx % 2 === 0) {
+          const pOsc = audioCtx.createOscillator();
+          const pg = audioCtx.createGain();
+          pOsc.type = "square";
+          pOsc.frequency.setValueAtTime(idx % 4 === 0 ? 1200 : 2400, now);
+          pg.gain.setValueAtTime(0.012, now);
+          pg.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          pOsc.connect(pg);
+          pg.connect(audioCtx.destination);
+          pOsc.start(now);
+          pOsc.stop(now + 0.035);
+        }
+
+        bgmStep++;
+      }, intervalMs);
+    }
+
+    function stopBgm() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+    }
+
+    // 音效集
+    function playSfxTap() {
+      if (!saveData.sfxOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.045);
+      g.gain.setValueAtTime(0.12, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    function playSfxCorrect(combo) {
+      if (!saveData.sfxOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const pitchBoost = Math.pow(1.06, Math.min(combo - 1, 8));
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n * pitchBoost, now + i * 0.055);
+        g.gain.setValueAtTime(0.16, now + i * 0.055);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.22);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now + i * 0.055);
+        osc.stop(now + i * 0.055 + 0.23);
+      });
+    }
+
+    function playSfxWrong() {
+      if (!saveData.sfxOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      [0, 0.14].forEach((delay) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(165, now + delay);
+        osc.frequency.linearRampToValueAtTime(125, now + delay + 0.11);
+        g.gain.setValueAtTime(0.16, now + delay);
+        g.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.12);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + 0.13);
+      });
+    }
+
+    function playSfxTick() {
+      if (!saveData.sfxOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(880, now);
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+
+    function playSfxMatchFound() {
+      if (!saveData.sfxOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      [220, 330, 440, 660].forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(f, now + i * 0.06);
+        g.gain.setValueAtTime(0.11, now + i * 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.28);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now + i * 0.06);
+        osc.stop(now + i * 0.06 + 0.3);
+      });
+    }
+
+    function playSfxWinCoins() {
+      if (!saveData.sfxOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      for (let i = 0; i < 8; i++) {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(1100 + i * 110, now + i * 0.065);
+        g.gain.setValueAtTime(0.13, now + i * 0.065);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.18);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now + i * 0.065);
+        osc.stop(now + i * 0.065 + 0.2);
+      }
+    }
+
+    /* ============================================================
+       5. 遊戲流程狀態與工具函式
+       ============================================================ */
+    let selectedChapter = 0; // 0 = 全部
+    let timeLimitSec = 15;
+
+    let gameState = {
+      mode: "battle", // 'battle' | 'practice' | 'wrong'
+      arena: null,
+      bot: null,
+      questions: [],
+      currentIndex: 0,
+      playerScore: 0,
+      botScore: 0,
+      playerCorrectCount: 0,
+      combo: 0,
+      earnedPracticeCoins: 0,
+      answered: false,
+      timerInterval: null,
+      botTimeout: null,
+      autoNextTimeout: null,
+      timeLeft: 15,
+      lastTickSec: -1,
+      history: [] // 紀錄本局每題作答結果與詳解
+    };
+
+    // Fisher-Yates 徹底洗牌演算法
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("opacity-0"), 2200);
+    }
+
+    function showScreen(id) {
+      ["screenLobby", "screenMatch", "screenGame", "screenResult"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    function updateLobbyUI() {
+      document.getElementById("headerCoins").textContent = `$${saveData.coins.toLocaleString()}`;
+      document.getElementById("statWins").textContent = saveData.wins;
+      document.getElementById("statBestStreak").textContent = saveData.bestStreak;
+      document.getElementById("lobbyRankBadge").textContent = getRankTitle(saveData.coins);
+      document.getElementById("wrongCountBadge").textContent = saveData.wrongIds.length;
+      document.getElementById("reliefBox").classList.toggle("hidden", saveData.coins >= 100);
+
+      document.getElementById("btnToggleBgm").textContent = saveData.bgmOn ? "🎵 音樂開" : "🔇 音樂關";
+      document.getElementById("btnToggleSfx").textContent = saveData.sfxOn ? "🔊 音效震動開" : "🔕 靜音";
+
+      const pool = getFilteredPool();
+      document.getElementById("poolCountLabel").textContent = `共 ${pool.length} 題`;
+    }
+
+    function getFilteredPool() {
+      if (selectedChapter === 0) return QUESTION_BANK;
+      return QUESTION_BANK.filter(q => q.ch === selectedChapter);
+    }
+
+    function setChapter(ch) {
+      initAudio();
+      playSfxTap();
+      triggerHaptic([15], 90, 0.04, 0.12);
+      selectedChapter = ch;
+      document.querySelectorAll(".ch-btn").forEach(btn => {
+        const active = Number(btn.dataset.ch) === ch;
+        btn.className = active
+          ? "ch-btn py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-amber-950"
+          : "ch-btn py-1.5 rounded-xl text-xs font-bold bg-indigo-900/80 text-indigo-200";
+      });
+      updateLobbyUI();
+    }
+
+    function setTimeLimit(sec) {
+      initAudio();
+      playSfxTap();
+      triggerHaptic([15], 90, 0.04, 0.12);
+      timeLimitSec = sec;
+      document.getElementById("btnTime15").className = sec === 15
+        ? "px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-amber-950"
+        : "px-3 py-1 rounded-lg text-xs font-bold bg-indigo-900/80 text-indigo-200";
+      document.getElementById("btnTime25").className = sec === 25
+        ? "px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-amber-950"
+        : "px-3 py-1 rounded-lg text-xs font-bold bg-indigo-900/80 text-indigo-200";
+    }
+
+    function toggleBgm() {
+      initAudio();
+      saveData.bgmOn = !saveData.bgmOn;
+      writeSave();
+      if (saveData.bgmOn) startBgm();
+      else stopBgm();
+      updateLobbyUI();
+    }
+
+    function toggleSfx() {
+      initAudio();
+      saveData.sfxOn = !saveData.sfxOn;
+      writeSave();
+      if (saveData.sfxOn) {
+        playSfxTap();
+        triggerHaptic([20], 90, 0.05, 0.18);
+      }
+      updateLobbyUI();
+    }
+
+    function claimRelief() {
+      initAudio();
+      saveData.coins += 500;
+      writeSave();
+      playSfxWinCoins();
+      triggerHaptic([35, 30, 75], 110, 0.1, 0.25);
+      spawnCoinRain(14);
+      showToast("💰 已領取破產救濟金 +$500！");
+      updateLobbyUI();
+    }
+
+    /* ============================================================
+       6. 開始遊戲（1v1 贏錢對戰 / 極速刷題）
+       ============================================================ */
+    function startBattle(arenaIdx) {
+      initAudio();
+      if (saveData.bgmOn && !bgmTimer) startBgm();
+
+      const arena = ARENAS[arenaIdx];
+      if (saveData.coins < arena.fee) {
+        playSfxWrong();
+        triggerHaptic([80, 40, 80], 65, 0.12, 0.25);
+        showToast(`💸 金幣不足！需要 $${arena.fee.toLocaleString()} 入場費`);
+        return;
+      }
+
+      // 扣除入場費
+      saveData.coins -= arena.fee;
+      writeSave();
+      updateLobbyUI();
+
+      // 抽取並洗牌題目
+      let pool = fisherYatesShuffle(getFilteredPool());
+      while (pool.length < arena.count) {
+        pool = pool.concat(fisherYatesShuffle(QUESTION_BANK));
+      }
+      const selectedQs = pool.slice(0, arena.count);
+      const bot = BOT_PROFILES[Math.floor(Math.random() * BOT_PROFILES.length)];
+
+      gameState = {
+        mode: "battle",
+        arena,
+        bot,
+        questions: selectedQs,
+        currentIndex: 0,
+        playerScore: 0,
+        botScore: 0,
+        playerCorrectCount: 0,
+        combo: 0,
+        earnedPracticeCoins: 0,
+        answered: false,
+        timerInterval: null,
+        botTimeout: null,
+        autoNextTimeout: null,
+        timeLeft: timeLimitSec,
+        lastTickSec: -1,
+        history: []
+      };
+
+      // 顯示 1.2 秒 VS 配對過場
+      document.getElementById("matchArenaName").textContent = `${arena.icon} ${arena.name}`;
+      document.getElementById("matchPrize").textContent = `$${arena.prize.toLocaleString()}`;
+      document.getElementById("matchPlayerRank").textContent = getRankTitle(saveData.coins);
+      document.getElementById("matchBotAvatar").textContent = bot.avatar;
+      document.getElementById("matchBotName").textContent = bot.name;
+      document.getElementById("matchBotTag").textContent = arena.tag;
+
+      showScreen("screenMatch");
+      playSfxMatchFound();
+      triggerHaptic([40, 30, 60], 85, 0.12, 0.28);
+
+      setTimeout(() => {
+        startMatchGameplay();
+      }, 1200);
+    }
+
+    function startPractice(onlyWrong) {
+      initAudio();
+      if (saveData.bgmOn && !bgmTimer) startBgm();
+
+      let pool = [];
+      if (onlyWrong) {
+        pool = QUESTION_BANK.filter(q => saveData.wrongIds.includes(q.id));
+        if (pool.length === 0) {
+          playSfxTap();
+          showToast("🎉 你的錯題本目前是空的，太強啦！");
+          return;
+        }
+      } else {
+        pool = getFilteredPool();
+      }
+
+      gameState = {
+        mode: onlyWrong ? "wrong" : "practice",
+        arena: null,
+        bot: null,
+        questions: fisherYatesShuffle(pool),
+        currentIndex: 0,
+        playerScore: 0,
+        botScore: 0,
+        playerCorrectCount: 0,
+        combo: 0,
+        earnedPracticeCoins: 0,
+        answered: false,
+        timerInterval: null,
+        botTimeout: null,
+        autoNextTimeout: null,
+        timeLeft: timeLimitSec,
+        lastTickSec: -1,
+        history: []
+      };
+
+      playSfxTap();
+      triggerHaptic([25], 95, 0.06, 0.2);
+      startMatchGameplay();
+    }
+
+    function startMatchGameplay() {
+      showScreen("screenGame");
+      bgmFastMode = false;
+      if (saveData.bgmOn) startBgm();
+      document.getElementById("sunburst").classList.remove("fever");
+
+      // 設定對手卡片顯示
+      if (gameState.mode === "battle") {
+        document.getElementById("botNameHud").textContent = gameState.bot.name;
+        document.getElementById("botAvatarHud").textContent = gameState.bot.avatar;
+        document.getElementById("botScoreText").textContent = "0";
+        document.getElementById("botScoreBar").style.width = "0%";
+      } else {
+        document.getElementById("botNameHud").textContent = "本局賺取";
+        document.getElementById("botAvatarHud").textContent = "💰";
+        document.getElementById("botScoreText").textContent = "$0";
+        document.getElementById("botScoreBar").style.width = "0%";
+      }
+
+      document.getElementById("playerScoreText").textContent = "0";
+      document.getElementById("playerScoreBar").style.width = "0%";
+      renderQuestion();
+    }
+
+    /* ============================================================
+       7. 渲染題目（選項完完全全隨機打亂）與倒數邏輯
+       ============================================================ */
+    function renderQuestion() {
+      clearTimers();
+      const idx = gameState.currentIndex;
+      const total = gameState.questions.length;
+      const qObj = gameState.questions[idx];
+      const isLast = (idx === total - 1) && (gameState.mode === "battle");
+
+      gameState.answered = false;
+      gameState.timeLeft = timeLimitSec;
+      gameState.lastTickSec = Math.ceil(timeLimitSec);
+
+      // 最後一題雙倍特效與 BGM 加速
+      const doubleBanner = document.getElementById("doubleBanner");
+      const comboBanner = document.getElementById("comboBanner");
+      if (isLast) {
+        doubleBanner.classList.remove("hidden");
+        comboBanner.classList.add("hidden");
+        document.getElementById("sunburst").classList.add("fever");
+        if (!bgmFastMode) {
+          bgmFastMode = true;
+          if (saveData.bgmOn) startBgm();
+        }
+      } else {
+        doubleBanner.classList.add("hidden");
+        if (gameState.combo >= 2) {
+          comboBanner.textContent = gameState.combo >= 4 ? `🔥 FEVER! ${gameState.combo} 連擊！` : `🔥 ${gameState.combo} 連擊！`;
+          comboBanner.classList.remove("hidden");
+        } else {
+          comboBanner.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("questionProgress").textContent = `第 ${idx + 1}/${total} 題`;
+      document.getElementById("qChapterTag").textContent = `第 ${qObj.ch} 章`;
+      document.getElementById("qIdTag").textContent = `題庫 #${String(qObj.id).padStart(2, "0")}`;
+      document.getElementById("questionText").textContent = qObj.q;
+
+      // 核心需求：使用 Fisher-Yates 將 4 個選項徹底打亂，以 isCorrect 判斷對錯
+      const rawOptions = qObj.options.map((text, origIdx) => ({
+        text,
+        isCorrect: origIdx === qObj.ans
+      }));
+      const shuffledOptions = fisherYatesShuffle(rawOptions);
+      gameState.currentShuffledOptions = shuffledOptions;
+
+      const labels = ["A", "B", "C", "D"];
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      shuffledOptions.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn w-full px-4 py-3.5 text-left flex items-center gap-3";
+        btn.dataset.idx = i;
+        btn.innerHTML = `
+          <span class="w-8 h-8 shrink-0 rounded-full bg-indigo-100 text-indigo-900 font-black text-sm flex items-center justify-center border border-indigo-200">${labels[i]}</span>
+          <span class="font-bold text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+        `;
+        btn.onclick = (e) => handleAnswer(i, e);
+        container.appendChild(btn);
+      });
+
+      // 啟動倒數計時器
+      const startTime = performance.now();
+      const totalMs = timeLimitSec * 1000;
+      const circumference = 169.65;
+      const circle = document.getElementById("timerCircle");
+      const timerText = document.getElementById("timerText");
+
+      circle.style.stroke = "#38bdf8";
+      circle.style.strokeDashoffset = "0";
+      timerText.textContent = timeLimitSec;
+
+      gameState.timerInterval = setInterval(() => {
+        if (gameState.answered) return;
+        const elapsed = performance.now() - startTime;
+        const remainMs = Math.max(0, totalMs - elapsed);
+        gameState.timeLeft = remainMs / 1000;
+
+        const ratio = remainMs / totalMs;
+        circle.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(2);
+        const secCeil = Math.ceil(gameState.timeLeft);
+        timerText.textContent = secCeil;
+
+        if (secCeil <= 3 && secCeil > 0) {
+          circle.style.stroke = "#f43f5e";
+          if (secCeil !== gameState.lastTickSec) {
+            gameState.lastTickSec = secCeil;
+            playSfxTick();
+          }
+        } else if (secCeil <= 6) {
+          circle.style.stroke = "#f59e0b";
+        }
+
+        if (remainMs <= 0) {
+          handleAnswer(-1, null); // 超時
+        }
+      }, 60);
+
+      // 對手 AI 在隨機時間作答並即時跳分
+      if (gameState.mode === "battle") {
+        const [minS, maxS] = gameState.arena.botSpeed;
+        const botDelaySec = minS + Math.random() * (maxS - minS);
+        const clampedDelay = Math.min(botDelaySec, timeLimitSec - 0.6);
+
+        gameState.botTimeout = setTimeout(() => {
+          const botCorrect = Math.random() < gameState.arena.botAcc;
+          if (botCorrect) {
+            const botRemainRatio = Math.max(0, (timeLimitSec - clampedDelay) / timeLimitSec);
+            let pts = Math.round(100 + 100 * botRemainRatio);
+            if (isLast) pts *= 2;
+            gameState.botScore += pts;
+            updateScoreBars();
+          }
+        }, clampedDelay * 1000);
+      }
+    }
+
+    function handleAnswer(selectedIdx, event) {
+      if (gameState.answered) return;
+      gameState.answered = true;
+      clearInterval(gameState.timerInterval);
+
+      // 按下瞬間震動
+      if (selectedIdx >= 0) {
+        triggerHaptic([20], 120, 0.03, 0.15);
+      }
+
+      const qObj = gameState.questions[gameState.currentIndex];
+      const shuffled = gameState.currentShuffledOptions;
+      const isLast = (gameState.currentIndex === gameState.questions.length - 1) && (gameState.mode === "battle");
+      const correctIdx = shuffled.findIndex(o => o.isCorrect);
+      const isCorrect = selectedIdx === correctIdx;
+
+      // 標示按鈕對錯顏色
+      const buttons = document.querySelectorAll("#optionsContainer .opt-btn");
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correctIdx) {
+          btn.classList.add("correct");
+        } else if (i === selectedIdx && !isCorrect) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      const popX = event ? event.clientX : window.innerWidth / 2;
+      const popY = event ? event.clientY : window.innerHeight * 0.45;
+
+      if (isCorrect) {
+        gameState.combo++;
+        gameState.playerCorrectCount++;
+
+        const speedBonus = Math.round(100 * (gameState.timeLeft / timeLimitSec));
+        let gainedScore = 100 + speedBonus;
+        if (isLast) gainedScore *= 2;
+        gameState.playerScore += gainedScore;
+
+        // 刷題模式即時贏錢
+        if (gameState.mode !== "battle") {
+          const mult = Math.min(gameState.combo, 5);
+          const cash = 50 * mult;
+          gameState.earnedPracticeCoins += cash;
+          saveData.coins += cash;
+          writeSave();
+          updateLobbyUI();
+          spawnFloatingText(`+$${cash} (${mult}x)`, popX, popY - 10, "#fde047");
+        } else {
+          spawnFloatingText(`+${gainedScore} 分`, popX, popY - 10, "#4ade80");
+        }
+
+        // 若原本在錯題本內，答對自動移除
+        if (gameState.mode === "wrong") {
+          saveData.wrongIds = saveData.wrongIds.filter(id => id !== qObj.id);
+          writeSave();
+        }
+
+        // 超爽連震 + 上升和弦 + 微彈動畫
+        playSfxCorrect(gameState.combo);
+        triggerHaptic([35, 35, 75], 110, 0.09, 0.28);
+        const shell = document.getElementById("appShell");
+        shell.classList.remove("pop-hit");
+        void shell.offsetWidth;
+        shell.classList.add("pop-hit");
+        spawnCoinRain(gameState.combo >= 3 ? 10 : 5);
+      } else {
+        gameState.combo = 0;
+
+        // 自動收錄進錯題本
+        if (!saveData.wrongIds.includes(qObj.id)) {
+          saveData.wrongIds.push(qObj.id);
+          writeSave();
+        }
+
+        // 答錯重擊雙震 + 強烈畫面震動 + 紅框閃爍
+        playSfxWrong();
+        triggerHaptic([95, 45, 140], 55, 0.16, 0.35);
+        spawnFloatingText(selectedIdx === -1 ? "⏰ 時間到！" : "❌ 答錯了！", popX, popY - 10, "#f87171");
+
+        const shell = document.getElementById("appShell");
+        shell.classList.remove("shake-hard");
+        void shell.offsetWidth;
+        shell.classList.add("shake-hard");
+
+        const flash = document.getElementById("redFlash");
+        flash.classList.add("active");
+        setTimeout(() => flash.classList.remove("active"), 320);
+      }
+
+      // 記錄到本局回顧
+      gameState.history.push({
+        qObj,
+        isCorrect,
+        chosenText: selectedIdx >= 0 ? shuffled[selectedIdx].text : "（超時未作答）",
+        correctText: shuffled[correctIdx].text
+      });
+
+      updateScoreBars();
+
+      // 0.85 秒後完全自動進下一題
+      gameState.autoNextTimeout = setTimeout(() => {
+        gameState.currentIndex++;
+        if (gameState.currentIndex < gameState.questions.length) {
+          renderQuestion();
+        } else {
+          finishGame();
+        }
+      }, 850);
+    }
+
+    function updateScoreBars() {
+      const maxPossible = gameState.questions.length * 200 + (gameState.mode === "battle" ? 200 : 0);
+      document.getElementById("playerScoreText").textContent = gameState.playerScore;
+      document.getElementById("playerScoreBar").style.width = `${Math.min(100, (gameState.playerScore / maxPossible) * 100)}%`;
+
+      if (gameState.mode === "battle") {
+        document.getElementById("botScoreText").textContent = gameState.botScore;
+        document.getElementById("botScoreBar").style.width = `${Math.min(100, (gameState.botScore / maxPossible) * 100)}%`;
+      } else {
+        document.getElementById("botScoreText").textContent = `$${gameState.earnedPracticeCoins}`;
+        document.getElementById("botScoreBar").style.width = `${Math.min(100, (gameState.playerCorrectCount / gameState.questions.length) * 100)}%`;
+      }
+    }
+
+    function clearTimers() {
+      clearInterval(gameState.timerInterval);
+      clearTimeout(gameState.botTimeout);
+      clearTimeout(gameState.autoNextTimeout);
+    }
+
+    function abortGame() {
+      clearTimers();
+      bgmFastMode = false;
+      if (saveData.bgmOn) startBgm();
+      document.getElementById("sunburst").classList.remove("fever");
+      goHome();
+    }
+
+    /* ============================================================
+       8. 結算畫面、贏錢慶祝與詳解回顧
+       ============================================================ */
+    function finishGame() {
+      clearTimers();
+      bgmFastMode = false;
+      if (saveData.bgmOn) startBgm();
+      document.getElementById("sunburst").classList.remove("fever");
+
+      const total = gameState.questions.length;
+      const accText = `答對 ${gameState.playerCorrectCount}/${total} 題`;
+
+      document.getElementById("resPlayerScore").textContent = gameState.playerScore;
+      document.getElementById("resPlayerAcc").textContent = accText;
+
+      if (gameState.mode === "battle") {
+        const isWin = gameState.playerScore >= gameState.botScore;
+        document.getElementById("resBotLabel").textContent = `${gameState.bot.avatar} ${gameState.bot.name}`;
+        document.getElementById("resBotScore").textContent = gameState.botScore;
+        document.getElementById("resBotStatus").textContent = isWin ? "敗北" : "獲勝";
+
+        if (isWin) {
+          saveData.coins += gameState.arena.prize;
+          saveData.wins++;
+          saveData.streak++;
+          if (saveData.streak > saveData.bestStreak) saveData.bestStreak = saveData.streak;
+          writeSave();
+
+          document.getElementById("resultEmoji").textContent = "🏆";
+          document.getElementById("resultTitle").textContent = `大獲全勝！贏得 $${gameState.arena.prize.toLocaleString()}`;
+          document.getElementById("resultTitle").className = "text-2xl font-black text-amber-300";
+          document.getElementById("resultSub").textContent = `目前連勝 ${saveData.streak} 場！你是燃料電池界知識王！`;
+          document.getElementById("resultMoneyBadge").textContent = `🪙 +$${gameState.arena.prize.toLocaleString()}`;
+
+          playSfxWinCoins();
+          triggerHaptic([40, 30, 40, 30, 120], 115, 0.14, 0.32);
+          spawnCoinRain(35);
+        } else {
+          saveData.streak = 0;
+          writeSave();
+
+          document.getElementById("resultEmoji").textContent = "💸";
+          document.getElementById("resultTitle").textContent = "挑戰失敗";
+          document.getElementById("resultTitle").className = "text-2xl font-black text-rose-400";
+          document.getElementById("resultSub").textContent = "差一點就贏了！看看下方詳解馬上復仇！";
+          document.getElementById("resultMoneyBadge").textContent = `💸 -$${gameState.arena.fee.toLocaleString()}`;
+
+          playSfxWrong();
+          triggerHaptic([100, 50, 140], 55, 0.18, 0.3);
+        }
+      } else {
+        document.getElementById("resBotLabel").textContent = "💰 本局獎金";
+        document.getElementById("resBotScore").textContent = `$${gameState.earnedPracticeCoins.toLocaleString()}`;
+        document.getElementById("resBotStatus").textContent = gameState.mode === "wrong" ? "錯題特訓完成" : "極速刷題完成";
+
+        document.getElementById("resultEmoji").textContent = "🎉";
+        document.getElementById("resultTitle").textContent = "刷題特訓完成！";
+        document.getElementById("resultTitle").className = "text-2xl font-black text-emerald-300";
+        document.getElementById("resultSub").textContent = `共答對 ${gameState.playerCorrectCount} / ${total} 題，實力大增！`;
+        document.getElementById("resultMoneyBadge").textContent = `🪙 +$${gameState.earnedPracticeCoins.toLocaleString()}`;
+
+        playSfxWinCoins();
+        triggerHaptic([40, 30, 40, 30, 120], 110, 0.12, 0.28);
+        spawnCoinRain(24);
+      }
+
+      renderReviewList();
+      updateLobbyUI();
+      showScreen("screenResult");
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById("reviewList");
+      document.getElementById("reviewCount").textContent = gameState.history.length;
+      list.innerHTML = "";
+
+      gameState.history.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "pt-2.5 first:pt-0 text-left space-y-1.5";
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-black ${item.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+              ${item.isCorrect ? '✅ 答對' : '❌ 答錯'} ｜ 第 ${idx + 1} 題 (題庫 #${String(item.qObj.id).padStart(2, '0')})
+            </span>
+          </div>
+          <p class="text-sm font-bold text-white leading-snug">${item.qObj.q}</p>
+          ${!item.isCorrect ? `<div class="text-xs text-rose-300">你的選擇：${item.chosenText}</div>` : ''}
+          <div class="text-xs text-emerald-300 font-bold">正確答案：${item.correctText}</div>
+          <div class="text-xs text-indigo-200 bg-indigo-900/50 rounded-xl p-2.5 leading-relaxed border border-indigo-400/20">
+            💡 <span class="font-bold text-amber-200">詳解：</span>${item.qObj.exp}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function toggleReviewList() {
+      const list = document.getElementById("reviewList");
+      const arrow = document.getElementById("reviewArrow");
+      list.classList.toggle("hidden");
+      arrow.style.transform = list.classList.contains("hidden") ? "rotate(-90deg)" : "rotate(0deg)";
+    }
+
+    function replayLastMode() {
+      if (gameState.mode === "battle" && gameState.arena) {
+        startBattle(gameState.arena.id);
+      } else {
+        startPractice(gameState.mode === "wrong");
+      }
+    }
+
+    function goHome() {
+      updateLobbyUI();
+      showScreen("screenLobby");
+    }
+
+    /* ============================================================
+       9. 視覺粒子特效與分享功能
+       ============================================================ */
+    function spawnFloatingText(text, x, y, color) {
+      const el = document.createElement("div");
+      el.className = "floating-pop text-xl";
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.color = color;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 880);
+    }
+
+    function spawnCoinRain(count) {
+      for (let i = 0; i < count; i++) {
+        const coin = document.createElement("div");
+        coin.className = "coin-particle";
+        coin.textContent = "🪙";
+        coin.style.left = `${Math.random() * 94 + 3}vw`;
+        coin.style.animationDuration = `${0.9 + Math.random() * 0.9}s`;
+        coin.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(coin);
+        setTimeout(() => coin.remove(), 2200);
+      }
+    }
+
+    function shareGame(withScore = false) {
+      initAudio();
+      playSfxTap();
+      const shareUrl = window.location.href;
+      const shareText = withScore
+        ? `⚡ 我剛在【燃料電池系統 知識王】拿到 ${gameState.playerScore} 分（目前持有 $${saveData.coins.toLocaleString()} 金幣）！快來跟我 PK 64題期末考題庫！`
+        : `⚡ 來玩【燃料電池系統 知識王】！64題完整期末考題庫＋選項全打亂＋超爽震動贏錢對戰，一起衝期末考！`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: "燃料電池系統 知識王",
+          text: shareText,
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        // 使用 document.execCommand('copy') 確保在 iFrame 與各瀏覽器皆可正常複製
+        const ta = document.createElement("textarea");
+        ta.value = `${shareText}\n${shareUrl}`;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("📋 已複製分享文字與連結，快貼給朋友吧！");
+        } catch (e) {
+          showToast("🔗 請直接複製瀏覽器網址分享給朋友！");
+        }
+        ta.remove();
+      }
+    }
+
+    // 初始化
+    window.onload = function () {
+      loadSave();
+      updateLobbyUI();
+    };
+  </script>
+</body>
+</html>
